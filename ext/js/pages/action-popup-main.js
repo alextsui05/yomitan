@@ -37,6 +37,8 @@ class DisplayController {
         this._hotkeyUtil = new HotkeyUtil();
         /** @type {boolean} */
         this._deckSelectListenerAdded = false;
+        /** @type {string} */
+        this._ankiServer = '';
     }
 
     /** */
@@ -52,6 +54,9 @@ class DisplayController {
         void this._setupEnvironment();
         this._setupButtonEvents('.action-open-search', 'openSearchPage', chrome.runtime.getURL('/search.html'), this._onSearchClick.bind(this));
         this._setupButtonEvents('.action-open-info', 'openInfoPage', chrome.runtime.getURL('/info.html'));
+        for (const button of document.querySelectorAll('.action-open-anki-connect')) {
+            button.addEventListener('click', this._onOpenAnkiConnectClick.bind(this), false);
+        }
 
         const optionsFull = await this._api.optionsGetFull();
         this._optionsFull = optionsFull;
@@ -240,6 +245,10 @@ class DisplayController {
             }
             toggle.addEventListener('change', onToggleChanged, false);
         }
+        this._ankiServer = options.anki.server;
+        for (const button of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.action-open-anki-connect'))) {
+            button.hidden = !options.anki.enable;
+        }
         void this._updateDeckOverrideSelect(options);
         void this._updateDisplayModifierKey();
         void this._updateDictionariesEnabledWarnings(options);
@@ -313,6 +322,19 @@ class DisplayController {
         await this._api.modifySettings([modification], 'action-popup');
         const profile = optionsFull.profiles[optionsFull.profileCurrent];
         if (profile) { profile.options.anki.deckOverride = value; }
+    }
+
+    /** */
+    _onOpenAnkiConnectClick() {
+        const server = this._ankiServer.trim();
+        if (server.length === 0) { return; }
+        let baseUrl = server.replace(/\/+$/, '');
+        try {
+            baseUrl = new URL(server).origin;
+        } catch (e) {
+            // NOP: fall back to the raw server string
+        }
+        void chrome.tabs.create({url: `${baseUrl}/decks`});
     }
 
     /** */
