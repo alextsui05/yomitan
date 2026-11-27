@@ -35,6 +35,8 @@ class DisplayController {
         this._themeController = new ThemeController(document.documentElement);
         /** @type {HotkeyUtil} */
         this._hotkeyUtil = new HotkeyUtil();
+        /** @type {boolean} */
+        this._deckSelectListenerAdded = false;
     }
 
     /** */
@@ -238,6 +240,7 @@ class DisplayController {
             }
             toggle.addEventListener('change', onToggleChanged, false);
         }
+        void this._updateDeckOverrideSelect(options);
         void this._updateDisplayModifierKey();
         void this._updateDictionariesEnabledWarnings(options);
         void this._updatePermissionsWarnings(options);
@@ -245,6 +248,71 @@ class DisplayController {
         this._themeController.theme = options.general.popupTheme;
         this._themeController.siteOverride = true;
         this._themeController.updateTheme();
+    }
+
+    /**
+     * @param {import('settings').ProfileOptions} options
+     */
+    async _updateDeckOverrideSelect(options) {
+        const container = /** @type {HTMLElement|null} */ (document.querySelector('.action-select-deck'));
+        const select = /** @type {HTMLSelectElement|null} */ (document.querySelector('#deck-override-select'));
+        if (container === null || select === null) { return; }
+
+        const {enable, deckOverride} = options.anki;
+        container.hidden = !enable;
+        if (!enable) { return; }
+
+        /** @type {string[]} */
+        let deckNames = [];
+        try {
+            deckNames = await this._api.getAnkiDeckNames();
+        } catch (e) {
+            // NOP
+        }
+        deckNames = [...deckNames].sort((a, b) => a.localeCompare(b));
+        if (deckOverride.length > 0 && !deckNames.includes(deckOverride)) {
+            deckNames.unshift(deckOverride);
+        }
+
+        const fragment = document.createDocumentFragment();
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = '(Card format default)';
+        fragment.appendChild(defaultOption);
+        for (const name of deckNames) {
+            const option = document.createElement('option');
+            option.value = name;
+            option.textContent = name;
+            fragment.appendChild(option);
+        }
+        select.textContent = '';
+        select.appendChild(fragment);
+        select.value = deckOverride;
+
+        if (!this._deckSelectListenerAdded) {
+            this._deckSelectListenerAdded = true;
+            select.addEventListener('change', this._onDeckOverrideChange.bind(this), false);
+        }
+    }
+
+    /**
+     * @param {Event} event
+     */
+    async _onDeckOverrideChange(event) {
+        const value = /** @type {HTMLSelectElement} */ (event.currentTarget).value;
+        const optionsFull = this._optionsFull;
+        if (!optionsFull) { return; }
+        /** @type {import('settings-modifications').ScopedModificationSet} */
+        const modification = {
+            action: 'set',
+            path: 'anki.deckOverride',
+            value,
+            scope: 'profile',
+            optionsContext: {index: optionsFull.profileCurrent},
+        };
+        await this._api.modifySettings([modification], 'action-popup');
+        const profile = optionsFull.profiles[optionsFull.profileCurrent];
+        if (profile) { profile.options.anki.deckOverride = value; }
     }
 
     /** */

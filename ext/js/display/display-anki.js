@@ -211,6 +211,7 @@ export class DisplayAnki {
                 checkForDuplicates,
                 displayTagsAndFlags,
                 cardFormats,
+                deckOverride,
                 noteGuiMode,
                 screenshot: {format, quality},
                 downloadTimeout,
@@ -236,7 +237,7 @@ export class DisplayAnki {
         this._noteTags = [...tags];
         this._targetTags = [...targetTags];
         this._audioDownloadIdleTimeout = (Number.isFinite(downloadTimeout) && downloadTimeout > 0 ? downloadTimeout : null);
-        this._cardFormats = cardFormats;
+        this._cardFormats = (typeof deckOverride === 'string' && deckOverride.length > 0) ? cardFormats.map((cardFormat) => ({...cardFormat, deck: deckOverride})) : cardFormats;
         this._dictionaries = dictionaries;
         this._forceSync = forceSync;
         this._noteDupeCheckFirst = noteDupeCheckFirst;

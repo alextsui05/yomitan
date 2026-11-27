@@ -267,12 +267,14 @@ h2.action-title {
 
 /* Actions */
 
-.action-container.action-select-profile {
+.action-container.action-select-profile,
+.action-container.action-select-deck {
     position: relative;
     gap: 0.5em;
 }
 
-select.profile-select {
+select.profile-select,
+select.deck-select {
     width: 7em;
     height: 100%;
     box-sizing: border-box;
@@ -328,7 +330,8 @@ select.profile-select {
     max-width: 95vw;
     overflow-wrap: break-word;
 }
-:root[data-mode=full] select.profile-select {
+:root[data-mode=full] select.profile-select,
+:root[data-mode=full] select.deck-select {
     font-size: calc(var(--font-size) * 2);
 }
 
@@ -361,7 +364,8 @@ select.profile-select {
         max-width: 95vw;
         overflow-wrap: break-word;
     }
-    select.profile-select {
+    select.profile-select,
+    select.deck-select {
         font-size: calc(var(--font-size) * 2);
     }
 }

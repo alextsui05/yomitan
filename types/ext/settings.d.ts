@@ -304,6 +304,7 @@ export type AnkiOptions = {
     tags: string[];
     screenshot: AnkiScreenshotOptions;
     cardFormats: AnkiCardFormat[];
+    deckOverride: string;
     duplicateScope: AnkiDuplicateScope;
     duplicateScopeCheckAllModels: boolean;
     duplicateBehavior: AnkiDuplicateBehavior;

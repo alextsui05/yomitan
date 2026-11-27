@@ -91,6 +91,13 @@ export class API {
     }
 
     /**
+     * @returns {Promise<import('api').ApiReturn<'getAnkiDeckNames'>>}
+     */
+    getAnkiDeckNames() {
+        return this._invoke('getAnkiDeckNames', void 0);
+    }
+
+    /**
      * @returns {Promise<import('api').ApiReturn<'getAnkiConnectVersion'>>}
      */
     getAnkiConnectVersion() {

@@ -151,6 +151,7 @@ export class Backend {
             ['termsFind',                    this._onApiTermsFind.bind(this)],
             ['parseText',                    this._onApiParseText.bind(this)],
             ['getAnkiConnectVersion',        this._onApiGetAnkiConnectVersion.bind(this)],
+            ['getAnkiDeckNames',             this._onApiGetAnkiDeckNames.bind(this)],
             ['isAnkiConnected',              this._onApiIsAnkiConnected.bind(this)],
             ['addAnkiNote',                  this._onApiAddAnkiNote.bind(this)],
             ['updateAnkiNote',               this._onApiUpdateAnkiNote.bind(this)],
@@ -610,6 +611,11 @@ export class Backend {
     /** @type {import('api').ApiHandler<'getAnkiConnectVersion'>} */
     async _onApiGetAnkiConnectVersion() {
         return await this._anki.getVersion();
+    }
+
+    /** @type {import('api').ApiHandler<'getAnkiDeckNames'>} */
+    async _onApiGetAnkiDeckNames() {
+        return await this._anki.getDeckNames();
     }
 
     /** @type {import('api').ApiHandler<'isAnkiConnected'>} */

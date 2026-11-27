@@ -996,6 +996,7 @@
                                     "tags",
                                     "screenshot",
                                     "cardFormats",
+                                    "deckOverride",
                                     "duplicateScope",
                                     "duplicateScopeCheckAllModels",
                                     "checkForDuplicates",
@@ -1128,6 +1129,10 @@
                                                 "type": "kanji"
                                             }
                                         ]
+                                    },
+                                    "deckOverride": {
+                                        "type": "string",
+                                        "default": ""
                                     },
                                     "duplicateScope": {
                                         "type": "string",

@@ -171,6 +171,10 @@ type ApiSurface = {
         params: void;
         return: boolean;
     };
+    getAnkiDeckNames: {
+        params: void;
+        return: string[];
+    };
     getAnkiConnectVersion: {
         params: void;
         return: number | null;

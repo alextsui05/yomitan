@@ -539,6 +539,7 @@ function createProfileOptionsUpdatedTestData1() {
                 },
             }],
             duplicateBehavior: 'new',
+            deckOverride: '',
             duplicateScope: 'collection',
             duplicateScopeCheckAllModels: false,
             displayTagsAndFlags: 'never',
@@ -707,7 +708,7 @@ function createOptionsUpdatedTestData1() {
             },
         ],
         profileCurrent: 0,
-        version: 77,
+        version: 78,
         global: {
             database: {
                 prefixWildcardsSupported: false,
